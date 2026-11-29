@@ -1,6 +1,10 @@
 name: Build DAWALINK iOS Simulator
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - "mobile/**"
+      - ".github/workflows/build-ios.yml"
   push:
     paths:
       - "mobile/**"
