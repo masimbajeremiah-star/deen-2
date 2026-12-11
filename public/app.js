@@ -31,4 +31,5 @@ $("#medicineForm").onsubmit=async e=>{e.preventDefault();try{const d=await admin
 $("#adminLogout").onclick=setAdminSignedOut;
 $("#results").innerHTML='<div class="card">Search the catalogue to find medicine listings.</div>';
 
-async function loadClinics(){const el=$("#clinicList");if(!el)return;try{const clinics=await api("/api/clinics");el.innerHTML=clinics.map(c=>"<article class=\"card\"><span class=\"pill\">TEST · UNVERIFIED</span><h3>"+esc(c.name)+"</h3><p>"+esc(c.location)+"</p><p>Phone: "+esc(c.phone)+"</p><p>Test registration number: "+esc(c.registrationNumber)+"</p><p class=\"small\">Not approved for real clinical operations.</p></article>").join("")||"<p>No clinic profiles yet.</p>"}catch(e){el.textContent=e.message}}\nloadClinics();\n
+async function loadClinics(){const el=$("#clinicList");if(!el)return;try{const clinics=await api("/api/clinics");el.innerHTML=clinics.map(c=>"<article class=\"card\"><span class=\"pill\">TEST · UNVERIFIED</span><h3>"+esc(c.name)+"</h3><p>"+esc(c.location)+"</p><p>Phone: "+esc(c.phone)+"</p><p>Test registration number: "+esc(c.registrationNumber)+"</p><p class=\"small\">Not approved for real clinical operations.</p></article>").join("")||"<p>No clinic profiles yet.</p>"}catch(e){el.textContent=e.message}}
+loadClinics();
