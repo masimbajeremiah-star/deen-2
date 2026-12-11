@@ -3,7 +3,9 @@ let requests=[];
 let partnerToken="";
 let pharmacyId="";
 let pharmacyMedicines=[];
-let adminToken="";\nlet selectedCatalogueMedicine=null;\nlet onboardingMode=false;
+let adminToken="";
+let selectedCatalogueMedicine=null;
+let onboardingMode=false;
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,.tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");$("#"+b.dataset.tab).classList.add("active")});
 async function api(url,opts={}){const headers={"Content-Type":"application/json",...(opts.headers||{})};const r=await fetch(url,{...opts,headers});const d=await r.json();if(!r.ok)throw Error(d.error||"Request failed");return d}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
